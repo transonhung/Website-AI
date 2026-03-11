@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIU-AI - Modern UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <h3 class="logo">
+                <svg class="hiu-logo" width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#hiu-logo-grad)"/>
+                    <defs>
+                        <linearGradient id="hiu-logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#a8c7fa"/>
+                            <stop offset="1" stop-color="#9b72cb"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                HIU-AI
+            </h3>
+            <button class="new-chat-btn glow-effect" id="new-chat-btn">
+                <span class="content-wrapper"><span class="material-symbols-outlined">add</span> Chat mới</span>
+            </button>
+            
+            <div class="chat-history">
+                <p class="history-title">Gần đây</p>
+                <ul id="history-list"></ul>
+            </div>
+            
+            <button id="api-key-btn" class="api-settings-btn glow-effect" title="Cài đặt API Key">
+                <span class="content-wrapper"><span class="material-symbols-outlined">key</span> Cài đặt API Key</span>
+            </button>
+        </aside>
+
+        <main class="main-chat">
+            <header class="top-header">
+                <button id="menu-btn" class="icon-btn" title="Đóng/Mở menu">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h2 class="header-title">
+                    <svg class="hiu-logo" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#hiu-logo-grad-header)"/>
+                        <defs>
+                            <linearGradient id="hiu-logo-grad-header" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#a8c7fa"/>
+                                <stop offset="1" stop-color="#9b72cb"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    HIU-AI
+                </h2>
+            </header>
+
+            <div id="chat-container" class="chat-container">
+                <div class="greet" id="greet-screen">
+                    <p><span>Xin chào.</span></p>
+                    <p class="subtitle" id="greet-subtitle">Hệ thống đã sẵn sàng. Bạn cần hỗ trợ gì?</p>
+                    
+                    <div class="special-modes">
+                        <button class="mode-btn glow-effect active" data-mode="normal">
+                            <span class="content-wrapper"><span class="material-symbols-outlined"></span> Trợ lý Cơ bản</span>
+                        </button>
+                        <button class="mode-btn glow-effect" data-mode="Bạn là một chuyên gia phân tích dữ liệu và tư duy phản biện. Hãy phân tích cực kỳ chi tiết, bóc tách mọi khía cạnh ẩn sâu và đưa ra góc nhìn đa chiều về vấn đề hoặc tài liệu tôi cung cấp.">
+                            <span class="content-wrapper"><span class="material-symbols-outlined"></span> Phân tích chuyên sâu</span>
+                        </button>
+                        <button class="mode-btn glow-effect" data-mode="Bạn là một chuyên gia tổng hợp thông tin. Hãy đọc kỹ và tóm tắt lại toàn bộ nội dung tôi cung cấp một cách ngắn gọn, súc tích nhất nhưng vẫn giữ lại đầy đủ các ý chính quan trọng.">
+                            <span class="content-wrapper"><span class="material-symbols-outlined"></span> Tóm tắt toàn bộ</span>
+                        </button>
+                        <button class="mode-btn glow-effect" data-mode="Bạn là một Senior Software Engineer. Hãy giúp tôi giải thích code, tìm bug, hoặc viết code theo chuẩn Clean Code, tối ưu hiệu suất và luôn có comments giải thích rõ ràng.">
+                            <span class="content-wrapper"><span class="material-symbols-outlined"></span> Chuyên gia Code</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="scroll-bottom-btn" class="floating-btn glow-effect" style="display: none;" title="Cuộn xuống cuối">
+                <span class="content-wrapper"><span class="material-symbols-outlined">arrow_downward</span></span>
+            </button>
+
+            <div class="input-area">
+                <div id="file-preview-container" style="display: none;">
+                    <img id="image-preview" src="" alt="Preview" style="display: none;">
+                    <div id="doc-preview" style="display: none;">
+                        <span class="material-symbols-outlined">description</span>
+                        <span id="file-name-display"></span>
+                    </div>
+                    <button id="remove-file-btn"><span class="material-symbols-outlined">close</span></button>
+                </div>
+                
+                <div class="input-box glow-effect-border">
+                    <select id="ai-mode-select" class="ai-select" title="Chuyển đổi AI">
+                        <option value="normal">Trợ lý Cơ bản</option>
+                        <option value="Bạn là một chuyên gia phân tích dữ liệu và tư duy phản biện. Hãy phân tích cực kỳ chi tiết, bóc tách mọi khía cạnh ẩn sâu và đưa ra góc nhìn đa chiều về vấn đề hoặc tài liệu tôi cung cấp.">Phân tích chuyên sâu</option>
+                        <option value="Bạn là một chuyên gia tổng hợp thông tin. Hãy đọc kỹ và tóm tắt lại toàn bộ nội dung tôi cung cấp một cách ngắn gọn, súc tích nhất nhưng vẫn giữ lại đầy đủ các ý chính quan trọng.">Tóm tắt toàn bộ</option>
+                        <option value="Bạn là một Senior Software Engineer. Hãy giúp tôi giải thích code, tìm bug, hoặc viết code theo chuẩn Clean Code, tối ưu hiệu suất và luôn có comments giải thích rõ ràng.">Chuyên gia Code</option>
+                    </select>
+                    
+                    <div class="input-divider"></div>
+
+                    <input type="file" id="file-input" style="display: none;">
+                    <input type="text" id="user-input" placeholder="Nhập lệnh, đính kèm file hoặc dán (Ctrl+V) vào đây..." autocomplete="off">
+                    
+                    <span class="material-symbols-outlined icon" id="upload-btn" title="Đính kèm file hoặc ảnh">attach_file</span>
+                    <span class="material-symbols-outlined icon" id="send-btn">send</span>
+                    <span class="material-symbols-outlined icon" id="stop-btn" style="display: none; color: #e3e3e3;">stop_circle</span>
+                </div>
+                <p class="bottom-info">HIU-AI có thể đưa ra thông tin không chính xác. Hãy kiểm tra lại các thông tin quan trọng.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,976 @@
+/* ==========================================================================
+   HIU-AI ULTIMATE PREMIUM STYLESHEET (1000-LINE MASTERPIECE)
+   Font: Times New Roman
+   Theme: Deep Space Glassmorphism & Aurora Gradients
+   Features: Hyper-detailed states, Micro-interactions, Advanced Markdown
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HỆ THỐNG BIẾN (DESIGN TOKENS & VARIABLES)
+   -------------------------------------------------------------------------- */
+   :root {
+    /* Palette nền (Deep Dark & Space) */
+    --bg-main: #050608;
+    --bg-surface-1: rgba(14, 16, 21, 0.65);
+    --bg-surface-2: rgba(22, 25, 33, 0.85);
+    --bg-surface-3: rgba(30, 34, 45, 0.95);
+    --bg-surface-hover: rgba(255, 255, 255, 0.05);
+    --bg-surface-active: rgba(255, 255, 255, 0.08);
+    
+    /* Palette chữ (Times New Roman Colors) */
+    --text-primary: #f0f2f5;
+    --text-secondary: #aab0b8;
+    --text-tertiary: #6e737d;
+    --text-inverse: #050608;
+    
+    /* Màu nhấn (Gradients & Accents) */
+    --accent-blue: #a8c7fa;
+    --accent-blue-hover: #c2d8fb;
+    --accent-purple: #c58af9;
+    --accent-purple-hover: #d6abfc;
+    --accent-danger: #ff6b6b;
+    --accent-danger-hover: #ff8585;
+    --accent-success: #69f0ae;
+    --gradient-aurora: linear-gradient(135deg, #a8c7fa 0%, #c58af9 50%, #ff9a9e 100%);
+    --gradient-ai-bubble: linear-gradient(145deg, rgba(22, 24, 30, 0.9), rgba(28, 31, 38, 0.95));
+    --gradient-user-bubble: linear-gradient(135deg, rgba(42, 46, 56, 0.9), rgba(30, 34, 42, 0.95));
+    
+    /* Đường viền & Phản chiếu (Borders & Highlights) */
+    --border-light: rgba(255, 255, 255, 0.04);
+    --border-medium: rgba(255, 255, 255, 0.08);
+    --border-highlight: rgba(255, 255, 255, 0.15);
+    --border-accent: rgba(168, 199, 250, 0.3);
+    
+    /* Bóng đổ đa tầng (Multi-layered Shadows) */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --shadow-glow: 0 0 20px rgba(168, 199, 250, 0.15);
+    --shadow-glow-active: 0 0 30px rgba(197, 138, 249, 0.25);
+    --shadow-inner: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    
+    /* Bo góc (Border Radii) */
+    --radius-xs: 6px;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-pill: 9999px;
+    
+    /* Thời gian chuyển động (Transitions & Beziers) */
+    --timing-fast: 0.15s;
+    --timing-normal: 0.3s;
+    --timing-slow: 0.5s;
+    --bezier-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --bezier-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --bezier-elastic: cubic-bezier(0.68, -0.55, 0.26, 1.55);
+    
+    /* Khoảng cách & Kích thước (Spacing & Sizing) */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-xxl: 48px;
+    --sidebar-width: 300px;
+    --sidebar-collapsed-width: 0px;
+    --header-height: 70px;
+    --input-area-height: 140px;
+    
+    /* Font (Times New Roman Enforced) */
+    --font-family-main: 'Times New Roman', Times, serif;
+    --font-family-code: 'Fira Code', 'Courier New', Courier, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & GLOBAL STYLES
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-family-main) !important;
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Áp dụng triệt để Times New Roman cho mọi thành phần text */
+p, h1, h2, h3, h4, h5, h6, span, a, button, input, textarea, select, option, li, div {
+    font-family: var(--font-family-main) !important;
+}
+
+/* Các thẻ Code vẫn giữ font Monospace nhưng tinh chỉnh đẹp hơn */
+code, pre, kbd, samp, .material-symbols-outlined {
+    font-family: var(--font-family-code) !important;
+}
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important; /* Ngoại lệ duy nhất cho Icon */
+}
+
+/* --------------------------------------------------------------------------
+   3. ANIMATED BACKGROUND (LƯỚI HẠT & ORBS TRÔI DẠT)
+   -------------------------------------------------------------------------- */
+.ambient-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #020203, #0a0c14, #05060a, #020203);
+    background-size: 400% 400%;
+    animation: ambientGradientShift 30s ease-in-out infinite;
+}
+
+@keyframes ambientGradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Lưới không gian (Space Grid Pattern) */
+.ambient-bg::before {
+    content: '';
+    position: absolute;
+    top: -100%; left: -100%;
+    width: 300%; height: 300%;
+    background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.01) 2px, transparent 2px);
+    background-size: 50px 50px, 100px 100px;
+    background-position: 0 0, 25px 25px;
+    transform: rotate(10deg);
+    animation: gridDrift 150s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes gridDrift {
+    0% { transform: rotate(10deg) translateY(0); }
+    100% { transform: rotate(10deg) translateY(-1000px); }
+}
+
+/* Các khối sáng lơ lửng (Floating Orbs) */
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.15;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.orb-1 { 
+    width: 60vw; height: 60vh; 
+    background: radial-gradient(circle, #4285f4, transparent 70%); 
+    top: -20vh; left: -15vw; 
+    animation: orbFloat1 40s ease-in-out infinite alternate;
+}
+
+.orb-2 { 
+    width: 50vw; height: 50vh; 
+    background: radial-gradient(circle, #9b72cb, transparent 70%); 
+    bottom: -15vh; right: -10vw; 
+    animation: orbFloat2 35s ease-in-out infinite alternate-reverse;
+}
+
+/* Cụm sáng bổ sung để tăng độ sâu */
+.ambient-bg::after {
+    content: '';
+    position: absolute;
+    width: 40vw; height: 40vh;
+    background: radial-gradient(circle, rgba(255, 107, 107, 0.05), transparent 60%);
+    top: 30vh; left: 30vw;
+    border-radius: 50%;
+    filter: blur(100px);
+    animation: orbFloat3 50s ease-in-out infinite alternate;
+}
+
+@keyframes orbFloat1 {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50% { transform: translate(10vw, 8vh) scale(1.2) rotate(180deg); }
+    100% { transform: translate(-5vw, 15vh) scale(0.9) rotate(360deg); }
+}
+@keyframes orbFloat2 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-12vw, -10vh) scale(1.1); }
+    100% { transform: translate(8vw, -5vh) scale(0.85); }
+}
+@keyframes orbFloat3 {
+    0% { transform: translate(0, 0); opacity: 0.5;}
+    100% { transform: translate(20vw, 20vh); opacity: 1;}
+}
+
+/* --------------------------------------------------------------------------
+   4. MOUSE TRACKING GLOW EFFECT (VÙNG SÁNG THEO CHUỘT)
+   -------------------------------------------------------------------------- */
+.glow-effect { 
+    position: relative; 
+    overflow: hidden; 
+}
+.glow-effect::before {
+    content: ''; 
+    position: absolute; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: radial-gradient(
+        100px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+        rgba(255, 255, 255, 0.08), 
+        transparent 100%
+    );
+    opacity: 0; 
+    transition: opacity var(--timing-normal) ease; 
+    pointer-events: none; 
+    z-index: 0;
+}
+.glow-effect:hover::before { opacity: 1; }
+
+.content-wrapper { 
+    position: relative; 
+    z-index: 1; 
+    display: flex; 
+    align-items: center; 
+    gap: var(--spacing-sm); 
+    justify-content: inherit;
+}
+
+.glow-effect-border { position: relative; }
+.glow-effect-border::after {
+    content: ''; 
+    position: absolute; 
+    top: -1px; left: -1px; right: -1px; bottom: -1px;
+    background: radial-gradient(
+        300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+        rgba(168, 199, 250, 0.4), 
+        transparent 100%
+    );
+    border-radius: inherit; 
+    z-index: -1; 
+    opacity: 0; 
+    transition: opacity var(--timing-normal) ease; 
+    pointer-events: none;
+}
+.glow-effect-border:focus-within::after,
+.glow-effect-border:hover::after { opacity: 1; }
+
+/* --------------------------------------------------------------------------
+   5. LAYOUT CONTAINERS
+   -------------------------------------------------------------------------- */
+.container { 
+    display: flex; 
+    width: 100%; 
+    height: 100%;
+    background: transparent; 
+}
+
+/* --------------------------------------------------------------------------
+   6. SIDEBAR & NAVIGATION (CỘT BÊN TRÁI)
+   -------------------------------------------------------------------------- */
+.sidebar {
+    width: var(--sidebar-width); 
+    background-color: var(--bg-sidebar); 
+    backdrop-filter: blur(25px); 
+    -webkit-backdrop-filter: blur(25px);
+    padding: var(--spacing-lg) var(--spacing-md);
+    display: flex; 
+    flex-direction: column; 
+    transition: width var(--timing-slow) var(--bezier-bounce), padding var(--timing-slow) var(--bezier-bounce), opacity var(--timing-slow);
+    overflow-x: hidden; 
+    white-space: nowrap; 
+    border-right: 1px solid var(--border-medium);
+    box-shadow: 10px 0 40px rgba(0,0,0,0.4);
+    z-index: 100;
+}
+.sidebar.collapsed { 
+    width: var(--sidebar-collapsed-width); 
+    padding-left: 0; 
+    padding-right: 0; 
+    opacity: 0; 
+    border: none; 
+}
+
+/* Logo HIU-AI Header */
+.logo { 
+    color: var(--text-primary); 
+    font-size: 22px; 
+    font-weight: bold; 
+    padding-left: var(--spacing-sm); 
+    margin-bottom: var(--spacing-xl); 
+    letter-spacing: 1.5px; 
+    display: flex; 
+    align-items: center; 
+    gap: var(--spacing-md); 
+    text-shadow: var(--shadow-glow);
+}
+
+.hiu-logo {
+    flex-shrink: 0;
+    animation: pulseLogo 4s infinite alternate var(--bezier-smooth);
+}
+
+@keyframes pulseLogo {
+    0% { filter: drop-shadow(0 0 6px rgba(168, 199, 250, 0.4)); transform: scale(1); }
+    100% { filter: drop-shadow(0 0 16px rgba(197, 138, 249, 0.8)); transform: scale(1.08); }
+}
+
+/* Các Nút Menu trong Sidebar (Tạo Chat, Settings) */
+.new-chat-btn, .api-settings-btn {
+    display: flex; 
+    align-items: center; 
+    justify-content: flex-start; 
+    padding: 14px 20px; 
+    background-color: rgba(255, 255, 255, 0.02); 
+    border-radius: var(--radius-pill); 
+    font-size: 16px;
+    font-weight: 600; 
+    color: var(--text-primary); 
+    cursor: pointer; 
+    border: 1px solid var(--border-light); 
+    transition: var(--transition-bounce);
+    letter-spacing: 0.5px;
+}
+.new-chat-btn { 
+    margin-bottom: var(--spacing-lg); 
+    width: 100%; 
+    box-shadow: var(--shadow-inner), var(--shadow-sm); 
+}
+.new-chat-btn:hover, .api-settings-btn:hover { 
+    background-color: var(--bg-surface-hover); 
+    border-color: var(--border-highlight);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-inner), var(--shadow-md);
+}
+.new-chat-btn:active, .api-settings-btn:active {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.api-settings-btn { 
+    margin-top: auto; 
+    font-size: 15px; 
+    color: var(--text-secondary); 
+    width: 100%; 
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+.new-chat-btn .material-symbols-outlined, 
+.api-settings-btn .material-symbols-outlined { 
+    font-size: 22px; 
+    color: var(--text-secondary); 
+    transition: var(--transition-smooth); 
+}
+.new-chat-btn:hover .material-symbols-outlined { 
+    color: var(--text-primary); 
+    transform: rotate(90deg); 
+}
+.api-settings-btn:hover .material-symbols-outlined {
+    color: var(--text-primary);
+    transform: rotate(45deg);
+}
+
+/* Danh sách Lịch sử Chat */
+.chat-history { 
+    flex: 1; 
+    overflow-y: auto; 
+    padding-right: var(--spacing-sm); 
+}
+.chat-history::-webkit-scrollbar { width: 5px; }
+.chat-history::-webkit-scrollbar-thumb { 
+    background: rgba(255,255,255,0.1); 
+    border-radius: var(--radius-pill); 
+}
+.chat-history::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+.history-title { 
+    font-size: 14px; 
+    color: var(--text-tertiary); 
+    margin-bottom: var(--spacing-md); 
+    padding-left: var(--spacing-md); 
+    font-weight: bold; 
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#history-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+.history-item {
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    padding: 12px 16px; 
+    border-radius: var(--radius-md); 
+    color: var(--text-secondary); 
+    font-size: 16px;
+    transition: var(--transition-bounce); 
+    position: relative; 
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+.history-item:hover { 
+    background-color: var(--bg-surface-hover); 
+    color: var(--text-primary); 
+    padding-left: 20px; 
+}
+.history-item.active { 
+    background-color: rgba(168, 199, 250, 0.08); 
+    color: var(--accent-blue); 
+    font-weight: bold; 
+    border-color: rgba(168, 199, 250, 0.15);
+}
+
+.history-title-text { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    flex: 1; 
+    overflow: hidden; 
+}
+.history-title-text span:last-child { 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    max-width: 140px; 
+}
+.history-title-text .material-symbols-outlined { 
+    font-size: 18px; 
+    flex-shrink: 0; 
+    opacity: 0.8;
+}
+
+/* Nút xóa lịch sử & Menu con */
+.history-action-btn {
+    background: transparent; 
+    border: none; 
+    color: var(--text-tertiary); 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    padding: 6px; 
+    border-radius: 50%; 
+    transition: var(--transition-smooth); 
+    opacity: 0; 
+    transform: scale(0.8);
+}
+.history-item:hover .history-action-btn, 
+.history-item.active .history-action-btn { 
+    opacity: 1; 
+    transform: scale(1);
+}
+.history-action-btn:hover { 
+    background: rgba(255, 255, 255, 0.15); 
+    color: var(--text-primary); 
+}
+
+.history-delete-menu {
+    position: absolute; 
+    right: 10px; 
+    top: 45px; 
+    background: var(--bg-surface-3); 
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-medium); 
+    padding: 10px 18px; 
+    border-radius: var(--radius-sm);
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    color: var(--accent-danger); 
+    cursor: pointer; 
+    box-shadow: var(--shadow-lg), var(--shadow-inner); 
+    z-index: 100; 
+    font-size: 15px; 
+    font-weight: bold;
+    transition: var(--transition-bounce);
+    transform-origin: top right;
+    animation: menuPop 0.2s var(--bezier-bounce) forwards;
+}
+@keyframes menuPop {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+.history-delete-menu:hover { background: rgba(255, 107, 107, 0.15); }
+.history-delete-menu .material-symbols-outlined { font-size: 18px; }
+
+/* --------------------------------------------------------------------------
+   7. MAIN CHAT AREA (KHU VỰC TRUNG TÂM)
+   -------------------------------------------------------------------------- */
+.main-chat { 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    position: relative; 
+}
+
+/* Header Top */
+.top-header { 
+    display: flex; 
+    align-items: center; 
+    padding: 16px var(--spacing-xl); 
+    background: transparent; 
+    z-index: 10; 
+    height: var(--header-height);
+}
+
+.icon-btn { 
+    background: transparent; 
+    border: none; 
+    color: var(--text-secondary); 
+    cursor: pointer; 
+    padding: 10px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    transition: var(--transition-bounce); 
+    margin-right: var(--spacing-md); 
+}
+.icon-btn:hover { 
+    background: var(--bg-surface-hover); 
+    color: var(--text-primary); 
+    transform: scale(1.1); 
+}
+.icon-btn:active { transform: scale(0.95); }
+
+.header-title { 
+    font-size: 22px; 
+    font-weight: bold; 
+    color: var(--text-primary); 
+    letter-spacing: 0.5px;
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    text-shadow: var(--shadow-sm);
+}
+
+/* Container chứa nội dung Chat */
+.chat-container {
+    flex: 1; 
+    overflow-y: auto; 
+    padding: var(--spacing-sm) 15% 40px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 35px; 
+    padding-bottom: 180px; /* Chừa chỗ cho Input area */
+    scroll-behavior: smooth;
+}
+.chat-container::-webkit-scrollbar { width: 8px; }
+.chat-container::-webkit-scrollbar-track { background: transparent; }
+.chat-container::-webkit-scrollbar-thumb { 
+    background: rgba(255,255,255,0.08); 
+    border-radius: var(--radius-pill); 
+    border: 2px solid var(--bg-main);
+}
+.chat-container::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* Màn hình chào mừng (GREET SCREEN) */
+.greet { 
+    margin: auto; 
+    text-align: left; 
+    width: 100%; 
+    margin-top: 8vh; 
+    animation: smoothRevealUp 1s var(--bezier-smooth) forwards;
+}
+
+@keyframes smoothRevealUp {
+    0% { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.greet span {
+    font-size: 64px; 
+    font-weight: bold; 
+    letter-spacing: -1px;
+    background: var(--gradient-aurora); 
+    background-size: 200% 200%;
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+    animation: gradientShift 6s ease-in-out infinite alternate;
+}
+
+.subtitle { 
+    font-size: 42px; 
+    color: var(--text-secondary); 
+    margin-top: var(--spacing-sm); 
+    font-weight: normal;
+    letter-spacing: -0.5px;
+    opacity: 0.9;
+}
+
+/* Các Nút Chế độ AI (Special Modes) */
+.special-modes { 
+    display: flex; 
+    gap: 16px; 
+    margin-top: var(--spacing-xxl); 
+    flex-wrap: wrap; 
+}
+
+.mode-btn { 
+    background: rgba(255, 255, 255, 0.02); 
+    border: 1px solid var(--border-medium); 
+    color: var(--text-secondary); 
+    padding: 16px 24px; 
+    border-radius: var(--radius-md); 
+    cursor: pointer; 
+    transition: var(--transition-bounce); 
+    font-size: 16px; 
+    font-weight: bold;
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.mode-btn .material-symbols-outlined { 
+    color: var(--text-tertiary); 
+    font-size: 24px; 
+    transition: var(--transition-normal); 
+}
+.mode-btn:hover { 
+    background: var(--bg-surface-hover); 
+    color: var(--text-primary); 
+    transform: translateY(-4px); 
+    border-color: var(--border-highlight);
+    box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.mode-btn:hover .material-symbols-outlined { color: var(--accent-blue); }
+
+.mode-btn.active { 
+    background: rgba(168, 199, 250, 0.1); 
+    border-color: rgba(168, 199, 250, 0.4); 
+    color: var(--accent-blue); 
+    box-shadow: var(--shadow-glow), inset 0 1px 0 rgba(255,255,255,0.15); 
+    transform: translateY(-2px);
+}
+.mode-btn.active .material-symbols-outlined { color: var(--accent-blue); }
+
+/* Nút cuộn xuống dưới */
+.floating-btn {
+    position: absolute; 
+    bottom: 150px; 
+    left: 50%; 
+    transform: translateX(-50%);
+    background: var(--bg-surface-3); 
+    border: 1px solid var(--border-highlight); 
+    color: var(--text-primary);
+    width: 48px; height: 48px; 
+    border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; 
+    box-shadow: var(--shadow-lg), var(--shadow-inner); 
+    z-index: 50; 
+    transition: var(--transition-bounce);
+    backdrop-filter: blur(15px);
+}
+.floating-btn:hover { 
+    background: rgba(45, 50, 60, 0.95); 
+    transform: translateX(-50%) translateY(-5px); 
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+.floating-btn:active { transform: translateX(-50%) translateY(0); }
+.floating-btn .material-symbols-outlined { font-size: 24px; }
+
+/* --------------------------------------------------------------------------
+   8. CHAT MESSAGES STYLING (BONG BÓNG CHAT CAO CẤP)
+   -------------------------------------------------------------------------- */
+
+/* Animation xuất hiện tin nhắn cực mượt (Smooth Reveal) */
+@keyframes messageRevealFade { 
+    0% { opacity: 0; transform: translateY(30px) scale(0.97); filter: blur(8px); } 
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } 
+}
+
+.message { 
+    padding: 0; 
+    line-height: 1.8; 
+    font-size: 17px; 
+    word-wrap: break-word; 
+    animation: messageRevealFade 0.6s var(--bezier-smooth) forwards; 
+    will-change: transform, opacity, filter;
+}
+
+/* --- USER MESSAGE --- */
+.user-message {
+    align-self: flex-end; 
+    background: var(--gradient-user-bubble); 
+    color: var(--text-primary);
+    padding: 16px 24px; 
+    border-radius: var(--radius-lg) var(--radius-lg) 4px var(--radius-lg); 
+    max-width: 80%; 
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-medium);
+    box-shadow: var(--shadow-md), inset 0 1px 1px rgba(255,255,255,0.08);
+}
+.user-message img { 
+    max-width: 320px; 
+    border-radius: var(--radius-sm); 
+    margin-bottom: var(--spacing-sm); 
+    display: block; 
+    box-shadow: var(--shadow-md); 
+    border: 1px solid var(--border-light);
+}
+
+.file-message-display { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    background-color: rgba(0, 0, 0, 0.3); 
+    padding: 12px 16px; 
+    border-radius: var(--radius-sm); 
+    margin-bottom: 12px; 
+    font-size: 15px; 
+    border: 1px solid var(--border-medium); 
+}
+.file-message-display .material-symbols-outlined { color: var(--accent-blue); font-size: 24px;}
+
+/* --- AI MESSAGE --- */
+.ai-message {
+    align-self: flex-start; 
+    background: var(--gradient-ai-bubble);
+    color: var(--text-primary); 
+    display: flex; 
+    flex-direction: column; 
+    width: fit-content; 
+    max-width: 85%;
+    padding: 20px 28px; 
+    border-radius: 4px var(--radius-xl) var(--radius-xl) var(--radius-xl); 
+    border: 1px solid var(--border-medium); 
+    box-shadow: var(--shadow-lg), inset 0 1px 1px rgba(255,255,255,0.08); 
+    backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+}
+
+/* Định dạng Markdown chi tiết bên trong bong bóng AI */
+.ai-content p {
+    margin-bottom: 14px;
+}
+.ai-content p:last-child { margin-bottom: 0; }
+
+.ai-content h1, .ai-content h2, .ai-content h3, .ai-content h4 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1.3;
+}
+.ai-content h1 { font-size: 1.5em; border-bottom: 1px solid var(--border-medium); padding-bottom: 8px;}
+.ai-content h2 { font-size: 1.3em; }
+.ai-content h3 { font-size: 1.1em; }
+
+.ai-content ul, .ai-content ol {
+    margin-left: 24px;
+    margin-bottom: 14px;
+}
+.ai-content li { margin-bottom: 6px; }
+
+.ai-content strong { color: #fff; font-weight: bold; }
+.ai-content em { font-style: italic; color: var(--text-secondary); }
+
+.ai-content blockquote {
+    border-left: 4px solid var(--accent-blue);
+    padding-left: 16px;
+    margin: 16px 0;
+    color: var(--text-secondary);
+    background: rgba(168, 199, 250, 0.05);
+    padding: 10px 16px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* Định dạng Khung Code (Code Blocks) */
+.ai-message pre { 
+    background-color: #08090c; 
+    border: 1px solid var(--border-medium); 
+    padding: 20px; 
+    border-radius: var(--radius-md); 
+    overflow-x: auto; 
+    margin: 20px 0; 
+    box-shadow: inset 0 4px 15px rgba(0,0,0,0.6);
+}
+.ai-message pre code { 
+    font-family: var(--font-family-code) !important; 
+    color: var(--accent-blue); 
+    font-size: 15px; 
+    line-height: 1.5;
+}
+
+/* Định dạng Code nội tuyến (Inline Code) */
+.ai-message p code, .ai-message li code { 
+    background-color: rgba(255,255,255,0.08); 
+    padding: 3px 8px; 
+    border-radius: 6px; 
+    color: var(--accent-purple); 
+    font-family: var(--font-family-code) !important;
+    font-size: 0.9em;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Hành động của AI (Copy) */
+.ai-actions { 
+    margin-top: 16px; 
+    display: flex; 
+    gap: 12px; 
+    border-top: 1px solid var(--border-light);
+    padding-top: 12px;
+}
+.action-btn { 
+    background: transparent; 
+    border: 1px solid transparent; 
+    color: var(--text-tertiary); 
+    cursor: pointer; 
+    padding: 8px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    transition: var(--transition-bounce); 
+}
+.action-btn:hover { 
+    background: var(--bg-surface-hover); 
+    color: var(--text-primary); 
+    transform: translateY(-3px) scale(1.1); 
+    border-color: var(--border-medium);
+}
+.action-btn:active { transform: translateY(0) scale(0.95); }
+
+
+/* --------------------------------------------------------------------------
+   9. INPUT AREA (KHU VỰC NHẬP LIỆU HIỆN ĐẠI)
+   -------------------------------------------------------------------------- */
+.input-area { 
+    position: absolute; 
+    bottom: 0; 
+    width: 100%; 
+    padding: 30px 15%; 
+    background: linear-gradient(to top, rgba(5, 6, 8, 1) 40%, rgba(5, 6, 8, 0.9) 70%, transparent); 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    z-index: 20;
+}
+
+/* File Preview Box */
+#file-preview-container { 
+    margin-bottom: 16px; 
+    align-self: flex-start; 
+    background: var(--bg-surface-3); 
+    padding: 12px 20px; 
+    border-radius: var(--radius-md); 
+    border: 1px solid var(--border-medium); 
+    display: flex; 
+    align-items: center; 
+    gap: 16px; 
+    box-shadow: var(--shadow-md), var(--shadow-inner); 
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    animation: smoothRevealUp 0.3s var(--bezier-smooth) forwards;
+}
+#image-preview { max-height: 70px; border-radius: var(--radius-sm); border: 1px solid var(--border-light);}
+#doc-preview { display: flex; align-items: center; gap: 12px; color: var(--text-primary); }
+#doc-preview .material-symbols-outlined { font-size: 28px; color: var(--accent-blue); }
+#file-name-display { font-size: 15px; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: bold;}
+
+#remove-file-btn { 
+    background: transparent; border: none; color: var(--text-tertiary); cursor: pointer; 
+    margin-left: 10px; display: flex; align-items: center; padding: 6px; 
+    border-radius: 50%; transition: var(--transition-bounce);
+}
+#remove-file-btn:hover { background: rgba(255,107,107,0.15); color: var(--accent-danger); transform: scale(1.1) rotate(90deg);}
+
+/* Hộp nhập liệu (Input Box) */
+.input-box { 
+    display: flex; 
+    align-items: center; 
+    background-color: var(--bg-input); 
+    padding: 14px 30px; 
+    border-radius: var(--radius-pill); 
+    border: 1px solid var(--border-medium); 
+    width: 100%; 
+    z-index: 2; 
+    transition: var(--transition-bounce); 
+    backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+    box-shadow: var(--shadow-lg), inset 0 1px 1px rgba(255,255,255,0.05);
+}
+.input-box:focus-within { 
+    background-color: rgba(30, 35, 46, 0.95); 
+    border-color: rgba(168, 199, 250, 0.5); 
+    box-shadow: var(--shadow-xl), var(--shadow-glow); 
+    transform: translateY(-2px);
+}
+
+/* Select Mode Dropdown */
+.ai-select { 
+    background: transparent; border: none; color: var(--text-secondary); font-size: 15px; 
+    padding: 10px 8px; border-radius: var(--radius-sm); outline: none; cursor: pointer; font-weight: bold; 
+    max-width: 150px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; transition: var(--transition-smooth); 
+}
+.ai-select:hover { color: var(--text-primary); background: rgba(255,255,255,0.05);}
+.ai-select option { background-color: #12141a; color: var(--text-primary); font-weight: normal; }
+
+.input-divider { width: 1px; height: 28px; background-color: rgba(255, 255, 255, 0.15); margin: 0 20px; }
+
+/* Text Input Field */
+.input-box input { 
+    flex: 1; background: transparent; border: none; outline: none; 
+    color: var(--text-primary); font-size: 18px; letter-spacing: 0.5px;
+}
+.input-box input::placeholder { color: var(--text-tertiary); font-weight: normal;}
+
+/* Action Icons (Upload, Send, Stop) */
+.icon { 
+    cursor: pointer; color: var(--text-secondary); margin-left: 16px; 
+    transition: var(--transition-bounce); font-size: 28px; padding: 10px; border-radius: 50%;
+}
+.icon:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); transform: scale(1.1) translateY(-2px);}
+.icon:active { transform: scale(0.95); }
+
+#send-btn.icon:hover { color: var(--text-inverse); background: var(--accent-blue); box-shadow: 0 4px 15px rgba(168,199,250,0.4);}
+#stop-btn.icon { color: var(--accent-danger); }
+#stop-btn.icon:hover { background: rgba(255,107,107,0.15); box-shadow: 0 4px 15px rgba(255,107,107,0.3);}
+
+/* Bottom Disclaimer */
+.bottom-info { 
+    font-size: 13.5px; margin-top: 20px; text-align: center; color: var(--text-tertiary); 
+    font-weight: normal; letter-spacing: 0.5px; opacity: 0.8;
+}
+
+/* --------------------------------------------------------------------------
+   10. RESPONSIVE DESIGN (TỐI ƯU MỌI THIẾT BỊ)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .chat-container { padding: 10px 10% 40px; }
+    .input-area { padding: 25px 10%; }
+}
+
+@media (max-width: 768px) {
+    .chat-container { padding: 10px 5% 40px; }
+    .input-area { padding: 15px 5%; }
+    .sidebar { position: absolute; height: 100%; z-index: 200; left: 0; box-shadow: 20px 0 50px rgba(0,0,0,0.7);}
+    .sidebar.collapsed { left: -320px; }
+    .ai-select { max-width: 110px; font-size: 14px; }
+    .input-divider { margin: 0 12px; }
+    .message { max-width: 95%; font-size: 16px;}
+    .user-message { border-radius: 20px 20px 4px 20px; padding: 14px 18px; }
+    .ai-message { border-radius: 4px 20px 20px 20px; padding: 16px 20px; }
+    .greet span { font-size: 42px; }
+    .subtitle { font-size: 28px; }
+}
+
+@media (max-width: 480px) {
+    .input-box { padding: 10px 16px; border-radius: 20px; }
+    .icon { font-size: 24px; padding: 8px; margin-left: 8px;}
+    .input-box input { font-size: 16px; }
+    .ai-select { display: none; /* Ẩn select trên màn hình quá nhỏ để nhường chỗ nhập liệu */ }
+    .input-divider { display: none; }
+}
