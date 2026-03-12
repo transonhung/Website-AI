@@ -1,5 +1,5 @@
 // === QUẢN LÝ API KEY BẢO MẬT BẰNG LOCALSTORAGE ===
-let API_KEY = localStorage.getItem('gemini_api_key_scifi') || "AIzaSyD05_e05z7ugJ6me5x2LetFNTNVCsI7xcM";
+let API_KEY = localStorage.getItem('gemini_api_key_scifi') || "AIzaSyBeF9PzJm9fbemqzO8hpaH-L2kxH9RMiNc";
 
 const apiKeyBtn = document.getElementById('api-key-btn');
 apiKeyBtn.addEventListener('click', () => {
